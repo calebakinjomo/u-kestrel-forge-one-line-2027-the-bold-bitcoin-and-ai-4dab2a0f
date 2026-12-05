@@ -91,11 +91,12 @@ function pickBest(candidates: Candidate[]): Candidate {
   let bestScore = score(best);
   for (let i = 1; i < candidates.length; i++) {
     const sc = score(candidates[i]);
-    if (sc > bestScore) {
+    if (sc > bestScore || (sc === bestScore && [...candidates[i].text].length < [...best.text].length)) {
       best = candidates[i];
       bestScore = sc;
     }
-    // Ties keep the earliest candidate: fully deterministic.
+    // Ties keep the earliest candidate, or the shorter one when scores tie:
+    // a tighter line wins per the judge's criterion 4. Fully deterministic.
   }
   return best;
 }
